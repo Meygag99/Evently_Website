@@ -135,3 +135,52 @@ p {
   color: var(-white);
   border-radius: var(--radius-md) font-weight 600;
 }
+
+.material-symbols-outlined {
+  font-size: 1.5rem;
+  line-height: 1;
+  user-select: none;
+}
+.logo-icon {
+  font-size: 1.6rem;
+}
+
+.btn {
+  disbplay: inlineblock;
+  alight-times: center;
+  justify-content: center;
+  padding:
+    0.65rem 1,
+    25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9275rem;
+  font-weight: 600;
+  transition:
+    background-color var(--transiion-fast),
+    color var(-- transition-fast),
+    border-color var(--transition-fast),
+    tansform var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--purple-600);
+  color: var(--white);
+  border: 1px solid var (--purple-600);
+}
+
+.btn.primary:hover,
+btn.primary:focus-visble {
+  background-color: var(--purple-800);
+  border-color: var(--purple.800);
+}
+
+btn.outtline {
+  background-color: var(--white);
+  color: var(--purple-600);
+  border: 1px solid var(--purple-400);
+}
+.btn.outline:hover,
+btn.outline:focus-visble {
+  background-color: var (--purple-100);
+  border-color: var(--purple-600);
+}
