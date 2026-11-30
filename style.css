@@ -64,8 +64,13 @@ ul {
   list-style: none;
 }
 
+button {
+  background-color: none;
+  border: none;
+}
+
 html {
-  color-scheme: dark light;
+  color-scheme: light;
 }
 
 /*** Global/base styles ***/
@@ -109,6 +114,43 @@ p {
   background: var(--purple-400);
 }
 
+.content-grid {
+  --padding-inline: calc(var(--spacing) * 5);
+  --content-max-width: 75rem;
+  --breakout-max-width: 85rem;
+
+  --breakout-size: calc(
+    (var(--breakout-max-width) - var(--content-max-width)) / 2
+  );
+
+  display: grid;
+  grid-template-columns:
+    [full-width-start] minmax(var(--padding-inline), 1fr)
+    [breakout-start] minmax(0, var(--breakout-size))
+    [content-start] minmax(
+      min(100% - (var(--padding-inline) * 2), var(--content-max-width)),
+      1fr
+    )
+    [content-end] minmax(0, var(--breakout-size))
+    [breakout-end] minmax(var(--padding-inline), 1fr)
+    [full-width-end];
+}
+
+.content-grid > :not(.breakout, .full-width),
+.full-width > :not(.breakout, .full-width) {
+  grid-column: content;
+}
+
+.content-grid > .breakout {
+  grid-column: breakout;
+}
+
+.content-grid > .full-width {
+  grid-column: full-width;
+  display: grid;
+  grid-template-columns: inherit;
+}
+
 /* Screen-reader utility (Visually Hidden) */
 .visually-hidden {
   position: absolute;
@@ -122,7 +164,7 @@ p {
   border: 0;
 }
 
-.skip-link {
+.skip-link:focus {
   position: fixed;
   top: 1rem;
   left: 1rem;
@@ -131,9 +173,10 @@ p {
   height: auto;
   padding: 0.75rem 1.25rem;
   clip: auto;
-  background-color: var (--purple-600);
-  color: var(-white);
-  border-radius: var(--radius-md) font-weight 600;
+  background-color: var(--purple-600);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  font-weight: 600;
 }
 
 .material-symbols-outlined {
@@ -146,41 +189,91 @@ p {
 }
 
 .btn {
-  disbplay: inlineblock;
-  alight-times: center;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding:
-    0.65rem 1,
-    25rem;
+  padding: 0.65rem 1.25rem;
   border-radius: var(--radius-md);
   font-size: 0.9275rem;
   font-weight: 600;
   transition:
-    background-color var(--transiion-fast),
-    color var(-- transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
     border-color var(--transition-fast),
-    tansform var(--transition-fast);
+    transform var(--transition-fast);
 }
 
 .btn-primary {
   background-color: var(--purple-600);
   color: var(--white);
-  border: 1px solid var (--purple-600);
+  border: 1px solid var(--purple-600);
 }
 
-.btn.primary:hover,
-btn.primary:focus-visble {
+.btn-primary:hover,
+.btn-primary:focus-visble {
   background-color: var(--purple-800);
-  border-color: var(--purple.800);
+  border-color: var(--purple-800);
 }
 
-btn.outtline {
+.btn-outline {
   background-color: var(--white);
   color: var(--purple-600);
   border: 1px solid var(--purple-400);
 }
-.btn.outline:hover,
-btn.outline:focus-visble {
-  background-color: var (--purple-100);
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background-color: var(--purple-100);
   border-color: var(--purple-600);
+}
+.site-header {
+  background-color: var(--white);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-poppins);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--purple-900);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  color: var(--purple-600);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  background-color: var(--purple-100);
+  color: var(--purple-800);
+}
+
+.main-nav,
+.header-cta {
+  display: none;
 }
