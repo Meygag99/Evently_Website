@@ -340,3 +340,31 @@ p {
 .hero-actions .btn {
   min-width: 10.5rem;
 }
+
+.hero-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.hero-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-block: 4rem 5rem;
+    gap: 3.5rem;
+  }
+  .hero-gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .hero-img {
+    aspect-ratio: 4/3;
+  }
+}
