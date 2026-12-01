@@ -54,7 +54,7 @@
 
           <button
             type="button"
-            class="icon-btn menu-btn"
+            class="icon-btn menu-toggle"
             aria-label="Öppna meny"
             aria-expanded="false"
           >
@@ -65,7 +65,7 @@
         </div>
       </div>
     </header>
-
+    
     <!-- Main content -->
     <main id="main-content" class="content-grid">
       <section class="hero" aria-labelledby="hero-heading">
@@ -74,7 +74,7 @@
             <span class="material-symbols-outlined" aria-hidden="true"
               >auto_awesome</span
             >
-            <span>Upptäck nya upplevelser varje dag</span>
+            <span>UPTÄCH. UPPLEV. MINNS.</span>
           </p>
 
           <h1 id="hero-heading" class="hero-title">
@@ -82,16 +82,14 @@
             älska
           </h1>
           <p class="hero-description">
-            Utforska konserter, workshops, matfestivaler och
-            gemenskapsaktviteter i din stad. Boka enkelt och skapa minnen för
-            livet.
+            Från konserter och marknader till workshops och familjeaktiviteter. Upptäck vad som är nära dig.
           </p>
           <div class="hero-actions">
             <a href="#popular-events" class="btn btn-primary"
               >Utforska evenemang
             </a>
             <a href="#search-events" class="btn btn-outline">
-              Skapa evenemang</a
+              Se helgens tips</a
             >
           </div>
         </div>
@@ -115,6 +113,43 @@
         </div>
       </section>
     </main>
+
+    <section id="search-events" class="search-section full-width content-grid" aria-labelledby="search-heading">
+      <div class="search-wrapper">
+        <h2 id="search-heading" class="search-title">Hitta rätt evenemang</h2>
+
+        <form class="search-form" action="#popular-events" method="get" role="search">
+          <div class="search-group"> 
+            <label for="search-query" class="form-label">Sök ord</label>  
+            <div class="form-input-wrapper">
+              <input
+                type="text"
+                id="search-query"
+                name="q"
+                class="form-input"
+                placeholder="Sök efter evenemang..."
+              />
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label for="search-category" class="form-label">Kategori</label>
+              <select  id="search-category" name="category" class="form-select">
+                <option value="">Alla Kategorier</option>
+                <option value="konserter">Konserter</option>
+                <option value="marknader"> Marknader</option>
+                <option value="workshop">Workshop</option>
+                <option value="family">Familj</option>
+                <option value="sport">Sport</option>
+           </select>
+          </div>
+           <div class="form-group">
+           <label for="search-date" class="form-label">Datum</label> 
+           <input type="date" id="search-date" name="date" class=form-input />
+
+
+          </div>
+           <button type="submit" class="btn btn-primary search-submit"> sök evenemang</button>
     <!-- Footer -->
     <footer></footer>
   </body>
