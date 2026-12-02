@@ -136,13 +136,9 @@ p {
     [full-width-end];
 }
 
-.content-grid > :not(.breakout, .full-width),
-.full-width > :not(.breakout, .full-width) {
+.content-grid > :not(.full-width),
+.full-width > :not(.full-width) {
   grid-column: content;
-}
-
-.content-grid > .breakout {
-  grid-column: breakout;
 }
 
 .content-grid > .full-width {
@@ -495,4 +491,201 @@ p {
   .search-submit {
     width: auto;
   }
+}
+
+/* =========================
+   Popular Events Section
+   ========================= */
+
+.events-section {
+  padding-block: 3.5rem;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-title,
+#search-heading {
+  font-family: var(--font-poppins);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--gray-900);
+  margin: 0 0 1.25rem;
+}
+
+.events-section .search-title,
+#popular-events-heading {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #000000;
+  margin: 0;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--purple-600, #5b21b6);
+  text-decoration: none;
+}
+
+.section-link:hover,
+.section-link.form-input:focus-visible {
+  text-decoration: none;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .events-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 1px solid var(--gray-200, #e5e7eb);
+  border-radius: var(--radius-md, 0.75rem);
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.1);
+}
+
+.event-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.event-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  filter: drop-shadow(0, 1px 3px rgb(0, 0, 0, 0.55));
+  transition: 0.2s ease;
+}
+
+.favorite-btn .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.15);
+}
+
+.favorite-btn:focus-visible {
+  transform: scale(1.15);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+.event-card-body {
+  padding: 1rem 1.125rem 1.25rem;
+}
+
+.event-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+
+.event-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.25rem;
+}
+
+.badge-konsert {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.badge-marknad {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-workshop {
+  background-color: #fef3c7;
+  color: #854d0e;
+}
+
+.badge-familj {
+  background-color: #fce7f3;
+  color: #9d174d;
+}
+.badge-sport {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.event-date {
+  font-size: 0.75rem;
+  color: var(--gray-600, #4d5563);
+}
+
+.event-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #000000;
+  margin: 0 0.35rem;
+}
+
+.event-location {
+  font-size: 0.8125rem;
+  color: var(--gray-600, #4d5563);
+  margin: 0.75rem 0 0;
 }
