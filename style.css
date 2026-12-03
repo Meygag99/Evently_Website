@@ -114,6 +114,10 @@ p {
   background: var(--purple-400);
 }
 
+/* ==========================================
+   Layout Grid & Accessibility Helpers
+   ========================================== */
+
 .content-grid {
   --padding-inline: calc(var(--spacing) * 5);
   --content-max-width: 75rem;
@@ -184,6 +188,10 @@ p {
   font-size: 1.6rem;
 }
 
+/* ==========================================
+   Buttons
+   ========================================== */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -221,6 +229,11 @@ p {
   background-color: var(--purple-100);
   border-color: var(--purple-600);
 }
+
+/* ==========================================
+     Header
+   ========================================== */
+
 .site-header {
   background-color: var(--white);
   padding-block: 1rem;
@@ -274,6 +287,10 @@ p {
   display: none;
 }
 
+/* ==========================================
+   Hero Section
+   ========================================== */
+
 .hero {
   padding-block: 3rem 4rem;
   display: flex;
@@ -312,10 +329,6 @@ p {
   font-weight: 800;
   color: var(--gray-900);
   letter-spacing: -0.02em;
-}
-
-.text-accent {
-  color: var(--purple.600);
 }
 
 .hero-description {
@@ -429,6 +442,7 @@ p {
     display: none;
   }
 }
+
 .search-section {
   background-color: var(--gray-100);
   padding-block: 2rem;
@@ -520,8 +534,7 @@ p {
   margin: 0 0 1.25rem;
 }
 
-.events-section .search-title,
-#popular-events-heading {
+.events-section .search-title {
   font-family: "Poppins", sans-serif;
   font-size: clamp(1.5rem, 2.5vw, 1.875rem);
   font-weight: 700;
@@ -750,4 +763,158 @@ p {
   font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--gray--600);
+}
+
+/* Tablet (1023px and below) */
+@media (max-width: 1023px) {
+  .benefits-section {
+    padding-block: 2.25rem;
+  }
+
+  .benefits-list {
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile (767px and below): 1 stacked column */
+@media (max-width: 767px) {
+  .benefits-list {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+/* =========================
+   Site Footer
+   ========================= */
+.site-footer {
+  background-color: var(--gray-950);
+  color: var(--gray-400);
+  padding-block: 2rem;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 3rem;
+  align-items: start;
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 20rem;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-poppins);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.footer-tagline {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--gray-400);
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--gray-600);
+  color: var(--gray-300);
+  transition:
+    color var(--transition-fast, 150ms ease),
+    border-color var(--transition-fast, 150ms ease),
+    background-color var(--transition-fast, 150ms ease);
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--white);
+  background-color: rgb(255, 255, 255, 0.08);
+}
+
+.footer-heading {
+  font-family: var(--font-poppins);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.footer-address {
+  font-style: normal;
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-link,
+.footer-text {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--gray-400);
+}
+
+.footer-link {
+  transition: color var(--transition-fast, 150ms ease);
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--white);
+}
+
+/* Tablet (1023px and below): 2x2 grid */
+@media (max-width: 1023px) {
+  .site-footer {
+    padding-block: 2.25rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+}
+
+/* Mobile (767px and below): 1 stacked column */
+@media (max-width: 767px) {
+  .site-footer {
+    padding-block: 2rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    max-width: none;
+  }
 }
