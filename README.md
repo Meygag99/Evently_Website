@@ -21,7 +21,7 @@ Evently is a responsive landing page for discovering local events, built with se
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/Meygag99/evently.git](https://github.com/Meygag99/evently.git)
+   git clone [https://github.com/Meygag99/Evently_Website.git](https://github.com/Meygag99/Evently_Website.git)
    ```
 2. Open the project folder in **Visual Studio Code**.
 3. Start the **Live Server** extension on `index.html` (or open `index.html` directly in your browser).
